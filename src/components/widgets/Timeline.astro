@@ -2,8 +2,15 @@
 import { Image } from 'astro:assets';
 import iitb from '~/assets/images/iitb.svg';
 import iem from '~/assets/images/iem.png';
+import vimage from '~/assets/images/vimage.png';
 
 const timelineItems = [
+  {
+    date: '2026 - Present',
+    title: 'Research Engineer, VIMAGE Lab, IIT Bombay',
+    icon: vimage,
+    description: '',
+  },
   {
     date: '2023 - 2026',
     title: 'MS Research at IIT Bombay',
@@ -23,11 +30,11 @@ const timelineItems = [
 
 <section class="py-16 md:py-20">
   <div class="mx-auto max-w-5xl px-4 sm:px-6">
-    <ol class="relative border-s-2 border-gray-300 dark:border-gray-600 ml-24">
+    <ol class="relative border-s-2 border-gray-300 dark:border-gray-600 ml-28">
       {
         timelineItems.map((item) => (
           <li class="mb-10 ms-3">
-            <time class="absolute -left-24 mt-0 text-sm font-semibold text-gray-400 dark:text-gray-400">
+            <time class="absolute -left-28 mt-0 text-sm font-semibold text-gray-400 dark:text-gray-400">
               {item.date}
             </time>
 
@@ -38,7 +45,9 @@ const timelineItems = [
 
               <div class="flex-1">
                 <h3 class="text-lg font-semibold text-black/70 dark:text-white">{item.title}</h3>
-                <p class="text-base font-normal text-gray-650 dark:text-gray-300" set:html={item.description} />
+                {item.description && (
+                  <p class="text-base font-normal text-gray-650 dark:text-gray-300" set:html={item.description} />
+                )}
               </div>
             </div>
           </li>
